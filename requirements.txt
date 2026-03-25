@@ -1,0 +1,8 @@
+# File Organizer Pro uses only Python standard library modules.
+# No external packages are required.
+#
+# Optional (for drag-and-drop support in the GUI):
+# pip install tkinterdnd2
+#
+# For running tests:
+# pip install pytest   (or use: python -m unittest)
