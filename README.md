@@ -1,171 +1,88 @@
 # 📁 File Organizer Pro
 
-A powerful Python desktop application that automatically organizes files into categorized folders based on file type, modification date, or size — with a beautiful dark-mode GUI, full CLI support, undo capability, and smart duplicate handling.
+A full-stack web application that automatically organizes uploaded files into categorized folders with a stunning modern UI.
 
----
+![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python)
+![Flask](https://img.shields.io/badge/Flask-3.0-green?logo=flask)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ## ✨ Features
 
-### Core
-- **Smart categorization** — Automatically sorts files into folders: Images, Documents, Videos, Audio, Archives, Code, Executables, Others
-- **Multiple modes** — Organize by file extension, modification date, or file size
-- **Duplicate handling** — Intelligently renames files (`file_1.txt`, `file_2.txt`) to avoid overwrites
-- **Recursive scanning** — Optionally include subdirectories
-- **Preview mode** — See exactly what will change before committing
-- **Undo support** — Reverse the last operation and restore all files
-
-### GUI (Tkinter)
-- 🌑 **Dark mode** theme with modern aesthetics
-- 📂 Folder selection button + drag-and-drop support (via `tkinterdnd2`)
-- ✨ Organize / 👁 Preview / ↩ Undo buttons
-- 📊 Real-time progress bar
-- 📋 Scrollable output log
-- ⏱ **Auto-scheduling** — Run organization every N minutes
-
-### CLI
-- Full `argparse`-based interface
-- Formatted terminal output with progress bar
-- All features accessible via command-line flags
-
-### Logging
-- All actions logged to `logs/organizer.log` with timestamps
-- Console + file output
-
----
-
-## 📦 Installation
-
-### Prerequisites
-- **Python 3.8+** (uses only standard library modules)
-
-### Setup
-
-```bash
-# Clone or download the project
-cd file-organizer-pro
-
-# (Optional) Create a virtual environment
-python -m venv venv
-source venv/bin/activate   # macOS/Linux
-# venv\Scripts\activate    # Windows
-
-# (Optional) Install drag-and-drop support
-pip install tkinterdnd2
-```
-
-No other dependencies needed — the project uses only Python's standard library.
-
----
-
-## 🚀 Usage
-
-### GUI Mode
-
-```bash
-python main.py
-```
-
-1. Click **Browse…** or drag-and-drop a folder
-2. Select organize mode: **Extension** / **Date** / **Size**
-3. Toggle **Recursive** if needed
-4. Click **👁 Preview** to see planned changes
-5. Click **✨ Organize** to execute
-6. Click **↩ Undo** to reverse
-
-### CLI Mode
-
-```bash
-# Organize by file extension (default)
-python cli.py --dir ~/Downloads
-
-# Organize by modification date
-python cli.py --dir ~/Downloads --mode date
-
-# Organize by file size
-python cli.py --dir ~/Downloads --mode size
-
-# Preview changes without moving files
-python cli.py --dir ~/Downloads --preview
-
-# Scan subdirectories recursively
-python cli.py --dir ~/Downloads --recursive
-
-# Undo the last operation
-python cli.py --dir ~/Downloads --undo
-```
-
----
+- **Drag & Drop Upload** — Drop files or click to browse, with real-time progress tracking
+- **Auto-Categorization** — Files automatically sorted into Images, Videos, Documents, Audio, and Others
+- **Duplicate Detection** — MD5 hash-based detection prevents duplicate uploads
+- **Clean Naming** — Filenames are automatically sanitized (special chars removed, spaces → underscores)
+- **Search & Filter** — Find files by name and filter by category
+- **Download & Delete** — Manage organized files directly from the dashboard
+- **Modern Glass UI** — Glassmorphism design with animations and responsive layout
 
 ## 📂 Project Structure
 
 ```
 file-organizer-pro/
-├── main.py              # Tkinter GUI entry point
-├── cli.py               # CLI entry point
-├── organizer.py         # Core logic (scan, categorize, move, undo)
-├── utils.py             # Utilities (logging, categories, safe naming)
-├── test_organizer.py    # Unit tests
-├── requirements.txt     # Dependencies
-├── README.md            # This file
-├── logs/                # Auto-generated log directory
-│   └── organizer.log
-└── sample/              # Sample directory for testing
-    ├── report.pdf
-    ├── photo.jpg
-    ├── song.mp3
-    ├── video.mp4
-    ├── data.csv
-    └── notes.txt
+├── backend/
+│   ├── app.py              # Flask REST API server
+│   ├── requirements.txt    # Python dependencies
+│   ├── uploads/            # Temporary upload storage (auto-created)
+│   └── organized/          # Categorized file folders (auto-created)
+├── frontend/
+│   ├── index.html          # Dashboard page
+│   ├── styles.css          # Glassmorphism stylesheet
+│   └── app.js              # Frontend application logic
+└── README.md
 ```
 
----
+## 🚀 Getting Started
 
-## 🧪 Running Tests
+### Prerequisites
+
+- **Python 3.8+** installed on your machine
+
+### Installation & Running
 
 ```bash
-# Using unittest
-python -m unittest test_organizer -v
+# 1. Navigate to the backend folder
+cd file-organizer-pro/backend
 
-# Using pytest (if installed)
-python -m pytest test_organizer.py -v
+# 2. Install Python dependencies
+pip install -r requirements.txt
+
+# 3. Start the server
+python app.py
 ```
 
-Tests cover:
-- File scanning (flat + recursive)
-- Preview / dry-run mode
-- Organization by all three modes
-- Duplicate file handling
-- Undo operation
-- Invalid directory error handling
+The app will be available at **http://localhost:5050**
 
----
+### How to Use
 
-## 📸 GUI Screenshots
+1. Open **http://localhost:5000** in your browser
+2. **Upload files** by dragging them onto the upload zone or clicking "browse files"
+3. Click **"Organize Files"** to auto-sort uploaded files into categories
+4. **Search** files using the search bar in the header
+5. **Download** or **delete** files using the action buttons that appear on hover
 
-The GUI features a modern dark-mode interface with:
-- Folder selection field with browse button
-- Radio buttons for organize mode selection
-- Progress bar for real-time feedback
-- Scrollable output area showing file operations
-- Auto-scheduler controls
+## 🛠️ API Endpoints
 
----
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/upload` | Upload one or more files |
+| `POST` | `/api/organize` | Organize uploaded files into categories |
+| `GET` | `/api/files` | Get all organized & pending files |
+| `GET` | `/api/files/<category>/<filename>` | Download a file |
+| `DELETE` | `/api/files/<category>/<filename>` | Delete a file |
+| `GET` | `/api/search?q=term&category=Images` | Search/filter files |
+| `GET` | `/api/stats` | Get dashboard statistics |
 
-## 🗂️ Category Mapping
+## 📁 File Categories
 
-| Category     | Extensions                                           |
-|-------------|------------------------------------------------------|
-| Images      | jpg, jpeg, png, gif, bmp, svg, webp, ico, tiff       |
-| Documents   | pdf, docx, doc, txt, xlsx, xls, pptx, csv, rtf       |
-| Videos      | mp4, mkv, avi, mov, wmv, flv, webm                   |
-| Audio       | mp3, wav, flac, aac, ogg, wma, m4a                   |
-| Archives    | zip, rar, 7z, tar, gz, bz2, xz                       |
-| Code        | py, js, ts, html, css, java, c, cpp, json, yaml, sh  |
-| Executables | exe, msi, dmg, deb, rpm, app                          |
-| Others      | Everything else                                       |
+| Category | Extensions |
+|----------|-----------|
+| Images | `.jpg`, `.jpeg`, `.png`, `.gif`, `.bmp`, `.svg`, `.webp` |
+| Videos | `.mp4`, `.mkv`, `.avi`, `.mov`, `.wmv` |
+| Documents | `.pdf`, `.docx`, `.doc`, `.txt`, `.xlsx`, `.pptx`, `.csv` |
+| Audio | `.mp3`, `.wav`, `.flac`, `.aac`, `.ogg` |
+| Others | All remaining file types |
 
----
+## 📄 License
 
-## 📝 License
-
-This project is open-source and available under the MIT License.
+MIT License — feel free to use, modify, and distribute.

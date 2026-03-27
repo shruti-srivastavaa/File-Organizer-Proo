@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="File Organizer Pro — Automatically organize your files into categorized folders with a beautiful modern interface.">
+    <title>File Organizer Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ═══ Toast Container ═══ -->
+    <div id="toast-container"></div>
+
+    <!-- ═══ Header ═══ -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="material-icons-round logo-icon">folder_special</span>
+                <h1>File Organizer <span class="accent">Pro</span></h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-box" id="search-box">
+                <span class="material-icons-round search-icon">search</span>
+                <input type="text" id="search-input" placeholder="Search files..." autocomplete="off">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="Images">Images</option>
+                    <option value="Videos">Videos</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══ Main Content ═══ -->
+    <main id="app-main">
+
+        <!-- Stats Row -->
+        <section class="stats-row" id="stats-row">
+            <div class="stat-card" id="stat-total">
+                <span class="material-icons-round stat-icon">inventory_2</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-total-files">0</span>
+                    <span class="stat-label">Total Files</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-categories">
+                <span class="material-icons-round stat-icon">category</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-categories-count">0</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-size">
+                <span class="material-icons-round stat-icon">sd_storage</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-total-size">0 B</span>
+                    <span class="stat-label">Total Size</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-uploaded">
+                <span class="material-icons-round stat-icon">cloud_done</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="stat-uploaded-count">0</span>
+                    <span class="stat-label">Uploaded</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload-section">
+            <div class="upload-zone" id="upload-zone">
+                <input type="file" id="file-input" multiple hidden>
+                <div class="upload-content">
+                    <span class="material-icons-round upload-icon">cloud_upload</span>
+                    <h2>Drop files here</h2>
+                    <p>or <button class="browse-btn" id="browse-btn">browse files</button></p>
+                    <span class="upload-hint">Supports images, videos, documents, audio & more · Max 50 MB per file</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progress-container" style="display: none;">
+                <div class="progress-info">
+                    <span id="progress-filename">Uploading...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-bar">
+                <button class="btn btn-primary" id="refresh-btn">
+                    <span class="material-icons-round">refresh</span>
+                    Refresh Dashboard
+                </button>
+            </div>
+        </section>
+
+        <!-- Categories Grid -->
+        <section class="categories-section" id="categories-section">
+            <h2 class="section-title">
+                <span class="material-icons-round">folder_open</span>
+                Organized Files
+            </h2>
+            <div class="categories-grid" id="categories-grid">
+                <div class="empty-state" id="empty-state">
+                    <span class="material-icons-round empty-icon">folder_off</span>
+                    <h3>No files yet</h3>
+                    <p>Upload files to get started — they'll be auto-organized into categories.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results -->
+        <section class="search-results-section" id="search-results-section" style="display: none;">
+            <h2 class="section-title">
+                <span class="material-icons-round">manage_search</span>
+                Search Results
+                <span class="result-count" id="result-count"></span>
+            </h2>
+            <div class="search-results-grid" id="search-results-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer id="app-footer">
+        <p>File Organizer Pro &copy; 2026 · Built with ❤️</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
